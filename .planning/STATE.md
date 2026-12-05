@@ -3,7 +3,7 @@ gsd_state_version: "1.0"
 milestone: v1.0
 status: in_progress
 stopped_at: Phase 03.1 UAT finished with one unresolved notification delay
-last_updated: "2026-12-05T05:26:22Z"
+last_updated: "2026-12-05T05:29:37Z"
 state_head: 86e29c4d06e9f8251fce98b0c7ca4f5924c93479
 progress:
   total_phases: 5
@@ -35,7 +35,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-16)
 
 ## Next Actions
 
-1. Диагностировать G-03.1-1: при включённом экране напоминание пришло вовремя (8:25 → 8:25); выяснить модель Android и режим батареи, затем повторить с выключенным экраном. См. `.planning/debug/notification-delay-03.1.md`. До разрешения замечания фазу не отмечать завершённой.
+1. Диагностировать G-03.1-1: на Redmi Note 12S / Android 14 выбран режим «Экономия энергии»; сменить для приложения на «Без ограничений» и повторить уведомление с выключенным экраном. См. `.planning/debug/notification-delay-03.1.md`. До разрешения замечания фазу не отмечать завершённой.
 2. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
 3. Перед Phase 4 перепланировать 04-02 и 04-03: изменена работа с датами, удалены `getEffectiveReminderDate` и `adjustedDate`, добавлены `getTodo`/`patchTodo`. Старый тест переноса на +60 секунд больше не соответствует D-04.
 4. После приёмки и корректировки планов выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`.
