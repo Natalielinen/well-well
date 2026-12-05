@@ -33,10 +33,10 @@
 
 ### Testing
 
-- [ ] **TEST-01**: Добавлены unit-тесты для утилит дат и фильтрации
-- [ ] **TEST-02**: Добавлены unit-тесты для логики завершения задачи
-- [ ] **TEST-03**: Добавлены unit-тесты для `useNotifications` (моки Expo Notifications)
-- [ ] **TEST-04**: Добавлены интеграционные тесты для `todoStorage.ts`
+- [x] **TEST-01**: Добавлены unit-тесты для утилит дат и фильтрации
+- [x] **TEST-02**: Добавлены unit-тесты для логики завершения задачи
+- [x] **TEST-03**: Добавлены unit-тесты для `useNotifications` (моки Expo Notifications)
+- [x] **TEST-04**: Добавлены интеграционные тесты для `todoStorage.ts`
 
 ## v2 Requirements
 
@@ -79,10 +79,10 @@
 | REF-01 | Phase 3 | Complete |
 | REF-02 | Phase 3 | Complete |
 | REF-03 | Phase 3 | Complete |
-| TEST-01 | Phase 4 | Pending |
-| TEST-02 | Phase 4 | Pending |
-| TEST-03 | Phase 4 | Pending |
-| TEST-04 | Phase 4 | Pending |
+| TEST-01 | Phase 4 | Complete |
+| TEST-02 | Phase 4 | Complete |
+| TEST-03 | Phase 4 | Complete |
+| TEST-04 | Phase 4 | Complete |
 
 **Coverage:**
 
@@ -92,4 +92,4 @@
 
 ---
 *Requirements defined: 2026-07-16*
-*Last updated: 2026-12-05: Phase 03.1 verification and native UAT passed (5/5).*
+*Last updated: 2026-12-05: Phase 4 tests complete (33/33); Phase 1 notification acceptance remains open.*

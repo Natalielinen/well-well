@@ -8,7 +8,7 @@
 | 2 | Fix known bugs | 2 | BUGF-01, BUGF-02, BUGF-03, BUGF-04 | Complete    |
 | 3 | Refactoring | 3 | REF-01, REF-02, REF-03 | Complete    |
 | 03.1 | Fix new known bugs (INSERTED) | 4/4 | BUGF-05, BUGF-06, BUGF-07, BUGF-08, BUGF-09, BUGF-10 | Complete    |
-| 4 | Testing | 3 | TEST-01, TEST-02, TEST-03, TEST-04 | ○ |
+| 4 | Testing | 3 | TEST-01, TEST-02, TEST-03, TEST-04 | Complete    |
 
 ## Phase 1 — Fix notifications
 
@@ -180,12 +180,12 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 04-01-PLAN.md — Тулчейн jest-expo + первый зелёный тест utils/time.ts (TEST-01); legitimacy-checkpoint jest-expo
+- [x] 04-01-PLAN.md — Тулчейн jest-expo + первый зелёный тест utils/time.ts (TEST-01); legitimacy-checkpoint jest-expo
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 04-02-PLAN.md — Чистые утилиты: todoFilters (TEST-01) + recurrence (TEST-02, регрессия единственного сдвига)
-- [ ] 04-03-PLAN.md — Мокируемые модули: useNotifications с expo-notifications mock (TEST-03) + todoStorage с AsyncStorage mock (TEST-04)
+- [x] 04-02-PLAN.md — Чистые утилиты: todoFilters (TEST-01) + recurrence (TEST-02, регрессия единственного сдвига)
+- [x] 04-03-PLAN.md — Мокируемые модули: useNotifications с expo-notifications mock (TEST-03) + todoStorage с AsyncStorage mock (TEST-04)
 
 ---
 *Roadmap created: 2026-07-16*

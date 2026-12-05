@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 status: in_progress
-stopped_at: Phase 04 plans updated after Phase 03.1, ready to execute
-last_updated: "2026-12-05T05:34:25.687Z"
-state_head: 13fda3a48556da4da41af5ca7e7ae94161c75b30
+stopped_at: Phase 4 complete; Phase 1 acceptance and security follow-up remain
+last_updated: "2026-12-05T07:39:38.560Z"
+state_head: 28ff95e01670816887b92ef858f93a8877b21a45
 progress:
   total_phases: 5
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 19
-  completed_plans: 16
+  completed_plans: 19
 milestone_name: milestone
-current_phase: 04
-current_phase_name: 4 Testing
+current_phase: 01
+current_phase_name: 1 Fix notifications
 ---
 
 # STATE
@@ -22,7 +22,7 @@ current_phase_name: 4 Testing
 See: `.planning/PROJECT.md` (updated 2026-12-05)
 
 **Core value:** Надёжное выполнение задач с своевременными уведомлениями
-**Current focus:** Phase 04 (Testing) — планы 04-02 и 04-03 обновлены под код после фазы 03.1; следующий шаг — выполнение. Фаза 03.1 завершена: 4/4 плана, UAT 5/5, verification passed.
+**Current focus:** Phase 1 — завершить приёмку уведомлений, особенно NOTF-01. Phase 4 выполнена: 3/3 плана, 33/33 автоматических теста, TypeScript проходит.
 
 ## Progress
 
@@ -32,22 +32,22 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 | 2     | ✓ Complete | 4/4   | 100%     |
 | 3     | ✓ Complete | 3/3   | 100%     |
 | 03.1  | ✓ Complete | 4/4   | UAT 5/5, verification passed |
-| 4     | Planned (обновлено после 03.1) | 0/3   | Ready to execute  |
+| 4     | ✓ Complete | 3/3   | 33/33 tests, verification passed  |
 
 ## Next Actions
 
-1. Выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`: сначала 04-01, затем 04-02 и 04-03. Обновлённые тесты закрепляют локальные даты, отсутствие переноса прошедших уведомлений и getTodo/patchTodo.
-2. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
-3. Вернуться к открытой цели NOTF-01 и старой приёмке фазы 1; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
+1. Завершить открытую приёмку фазы 1 и цель NOTF-01; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
+2. Проверить npm-уязвимости перед релизом: 55 в полном дереве, 39 при `--omit=dev`; см. `04-SECURITY.md`.
+3. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition в `03.1-REVIEW-DISPOSITION.md`.
 
 ---
 
-*Обновлено: 2026-12-05 после нативной приёмки 03.1 (5 passed, 0 issues).*
+*Обновлено: 2026-12-05 после выполнения фазы 4 (33/33 tests).*
 
 ## Session
 
 **Last session:** 2026-12-05
-**Stopped at:** Phase 04 plans updated after Phase 03.1, ready to execute
+**Stopped at:** Phase 4 complete; Phase 1 acceptance and security follow-up remain
 **Resume file:** .planning/ROADMAP.md
 
 ## Performance Metrics

@@ -4,9 +4,9 @@
   "milestone": "v1.0",
   "phases": [],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 5 of 5 · executing"
+    "command": "$gsd-verify-work 1",
+    "label": "Complete notification acceptance for Phase 1",
+    "reason": "Phase 4 complete; Phase 1 verification remains open"
   },
-  "updated_at": "2026-12-05T05:34:25.746Z"
+  "updated_at": "2026-12-05T07:39:38.638Z"
 }
