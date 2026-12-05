@@ -2,7 +2,7 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 status: in_progress
-stopped_at: Phase 03.1 complete, ready to execute Phase 04
+stopped_at: Phase 04 plans updated after Phase 03.1, ready to execute
 last_updated: "2026-12-05T05:34:25.687Z"
 state_head: 13fda3a48556da4da41af5ca7e7ae94161c75b30
 progress:
@@ -22,7 +22,7 @@ current_phase_name: 4 Testing
 See: `.planning/PROJECT.md` (updated 2026-12-05)
 
 **Core value:** Надёжное выполнение задач с своевременными уведомлениями
-**Current focus:** Phase 04 (Testing) — перед исполнением обновить планы 04-02 и 04-03 с учётом изменений фазы 03.1. Фаза 03.1 завершена: 4/4 плана, UAT 5/5, verification passed.
+**Current focus:** Phase 04 (Testing) — планы 04-02 и 04-03 обновлены под код после фазы 03.1; следующий шаг — выполнение. Фаза 03.1 завершена: 4/4 плана, UAT 5/5, verification passed.
 
 ## Progress
 
@@ -32,14 +32,13 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 | 2     | ✓ Complete | 4/4   | 100%     |
 | 3     | ✓ Complete | 3/3   | 100%     |
 | 03.1  | ✓ Complete | 4/4   | UAT 5/5, verification passed |
-| 4     | Planned (нужна корректировка планов) | 0/3   | Planned  |
+| 4     | Planned (обновлено после 03.1) | 0/3   | Ready to execute  |
 
 ## Next Actions
 
-1. Перепланировать 04-02 и 04-03: изменена работа с датами, удалены `getEffectiveReminderDate` и `adjustedDate`, добавлены `getTodo`/`patchTodo`. Старый тест переноса на +60 секунд больше не соответствует D-04.
-2. После корректировки планов выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`.
-3. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
-4. Вернуться к открытой цели NOTF-01 и старой приёмке фазы 1; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
+1. Выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`: сначала 04-01, затем 04-02 и 04-03. Обновлённые тесты закрепляют локальные даты, отсутствие переноса прошедших уведомлений и getTodo/patchTodo.
+2. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
+3. Вернуться к открытой цели NOTF-01 и старой приёмке фазы 1; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
 
 ---
 
@@ -48,7 +47,7 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 ## Session
 
 **Last session:** 2026-12-05
-**Stopped at:** Phase 03.1 complete, ready to execute Phase 04
+**Stopped at:** Phase 04 plans updated after Phase 03.1, ready to execute
 **Resume file:** .planning/ROADMAP.md
 
 ## Performance Metrics

@@ -22,7 +22,7 @@ created: 2026-07-26
 | Property | Value |
 |----------|-------|
 | **Framework** | jest 29.x (`jest@^29.7.0`) + preset `jest-expo@^54.0.17` + RNTL `@testing-library/react-native@^14` |
-| **Config file** | `package.json` → ключ `"jest": { "preset": "jest-expo" }` (создаётся в Wave 0 этой фазы) |
+| **Config file** | `package.json` → ключ `"jest": { "preset": "jest-expo" }` (создаётся в Wave 1, план 04-01) |
 | **Quick run command** | `npx jest <path>.test.ts -x` |
 | **Full suite command** | `npm test` (маппится на `jest`, единичный non-watch прогон) |
 | **Estimated runtime** | ~10–20 секунд (набор из ~5 unit/integration файлов) |
@@ -45,25 +45,23 @@ created: 2026-07-26
 
 | Task ID | Requirement | Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|-------------|----------|-----------|-------------------|-------------|--------|
-| TBD | TEST-01 | `isExpired`/`isToday`/`isFuture` (граница дня), `sortByDate`, `filterDisplayedTodos` | unit | `npx jest utils/todoFilters.test.ts -x` | ❌ W0 | ⬜ pending |
-| TBD | TEST-01 | `parseTime` (валид/невалид → `null`), `formatTime` (паддинг нулями) | unit | `npx jest utils/time.test.ts -x` | ❌ W0 | ⬜ pending |
-| TBD | TEST-02 | `nextRecurrenceDate` — сдвиг ровно на `repeatFrequency` (не дважды); `nextReminderIso` | unit | `npx jest utils/recurrence.test.ts -x` | ❌ W0 | ⬜ pending |
-| TBD | TEST-03 | `getEffectiveReminderDate` (прошлое → now+60s), `rescheduleNextNotification` (единственный сдвиг), `scheduleNotification`/`cancelNotification` | unit + `jest.mock("expo-notifications")` | `npx jest hooks/useNotifications.test.ts -x` | ❌ W0 | ⬜ pending |
-| TBD | TEST-04 | round-trip `saveTodos`/`loadTodos`, пустой storage → `[]`, битый JSON → проброс ошибки (BUGF-02), `addTodo`/`removeTodo`/`updateTodo` | integration + official AsyncStorage in-memory mock | `npx jest storage/todoStorage.test.ts -x` | ❌ W0 | ⬜ pending |
+| 04-02 Task 1 | TEST-01 | `isExpired`/`isToday`/`isFuture` (локальная граница дня), `sortByDate`, `filterDisplayedTodos`, `parseDateKey`/`toDateKey` в двух TZ | unit | `npx jest utils/todoFilters.test.ts -x` | ❌ W2 | ⬜ pending |
+| 04-01 Task 2 | TEST-01 | `parseTime` (валид/невалид → `null`), `formatTime` (паддинг нулями) | unit | `npx jest utils/time.test.ts -x` | ❌ W1 | ⬜ pending |
+| 04-02 Task 2 | TEST-02 | `nextRecurrenceDate` — один локальный сдвиг; `nextReminderIso` — локальные день и время в двух TZ | unit | `npx jest utils/recurrence.test.ts -x` | ❌ W2 | ⬜ pending |
+| 04-03 Task 1 | TEST-03 | Прошедшее/equal время не планируется и не переносится; повторная проверка после await; ошибки разрешений; reschedule без двойного сдвига | unit + `jest.mock("expo-notifications")` | `npx jest hooks/useNotifications.test.ts -x` | ❌ W2 | ⬜ pending |
+| 04-03 Task 2 | TEST-04 | CRUD, round-trip, ошибки чтения/записи, `getTodo`/`patchTodo` на актуальной записи с canPatch | integration + official AsyncStorage in-memory mock | `npx jest storage/todoStorage.test.ts -x` | ❌ W2 | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
 ---
 
-## Wave 0 Requirements
+## Wave 1 Prerequisites
 
 - [ ] `package.json` — добавить devDependencies (`jest-expo`, `jest`, `@types/jest`, `@testing-library/react-native`), ключ `"jest": { "preset": "jest-expo" }`, скрипты `test`/`test:watch`
 - [ ] `tsconfig.json` — добавить `"types": ["jest"]`
-- [ ] `utils/todoFilters.test.ts` — заглушки для TEST-01
-- [ ] `utils/time.test.ts` — заглушки для TEST-01
-- [ ] `utils/recurrence.test.ts` — заглушки для TEST-02 (+ регрессия двойного сдвига)
-- [ ] `hooks/useNotifications.test.ts` — заглушки для TEST-03 (+ `jest.mock` для `expo-notifications`/`expo-device`)
-- [ ] `storage/todoStorage.test.ts` — заглушки для TEST-04 (+ official AsyncStorage mock)
+- [ ] `utils/time.test.ts` — первый рабочий тест TEST-01 из 04-01; остальные тест-файлы создаются в Wave 2, заглушки не требуются.
+
+Проверки из Wave 2 создают рабочие тесты после запуска тулчейна в 04-01. Для двух тестов дат выполнить отдельные прогоны с TZ=Europe/Moscow и TZ=America/New_York; финальный `npm test` выполнить на полном наборе. Тестов `getEffectiveReminderDate`/`adjustedDate` и переноса на +60 секунд быть не должно (решение 03.1 D-04).
 
 *Фикстуры (`makeTodo`) — co-located в каждом файле; общий `jest.setup.js` не требуется (см. RESEARCH Open Question 2).*
 
@@ -81,9 +79,9 @@ created: 2026-07-26
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
+- [ ] All tasks have `<automated>` verify or Wave 1 dependencies
 - [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
+- [ ] Wave 1 поднимает Jest и первый тест; Wave 2 создаёт остальные тест-файлы после разблокировки зависимости
 - [ ] No watch-mode flags (`test:watch` — только ручной, не в CI-пути)
 - [ ] Feedback latency < 20s
 - [ ] `nyquist_compliant: true` set in frontmatter

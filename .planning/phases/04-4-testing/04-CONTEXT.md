@@ -21,10 +21,10 @@ Phase 4 покрывает код автоматическими тестами 
 - **D-03:** TypeScript-трансформация тестов — через babel-preset, поставляемый jest-expo (не ts-jest), чтобы согласоваться с транспиляцией Expo.
 
 ### Объём и приоритет тестов
-- **D-04 (TEST-01):** Unit-тесты для чистых утилит: `utils/todoFilters.ts` (`isExpired`/`isToday`/`isFuture`/`sortByDate`/`filterDisplayedTodos`) и `utils/time.ts` (`parseTime`/`formatTime`). Это чистые функции без React — тестируются напрямую, без рендера/моков. Покрыть edge-cases (граница дат, невалидный ввод времени → `null`, порядок сортировки).
+- **D-04 (TEST-01):** Unit-тесты для чистых утилит: `utils/todoFilters.ts` (`isExpired`/`isToday`/`isFuture`/`sortByDate`/`filterDisplayedTodos`) и `utils/time.ts` (`parseTime`/`formatTime`/`parseDateKey`/`toDateKey`). Это чистые функции без React — тестируются напрямую. Покрыть локальную границу суток, round-trip date key в Europe/Moscow и America/New_York, невалидное время → `null` и сортировку (BUGF-06).
 - **D-05 (TEST-02):** «Логика завершения задачи» тестируется в первую очередь на **чистой утилите `utils/recurrence.ts`** (`nextRecurrenceDate`/`nextReminderIso`), вынесенной в Phase 3. Обязательный кейс — защита от регрессии бага двойного сдвига `repeatFrequency` (сдвиг ровно на одну частоту; см. `.planning/debug/recurring-notification-stops-after-complete.md`). Тестирование ветвления `onTaskComplete` внутри `Todo.tsx` через RNTL — НЕ в области этой фазы (см. Deferred), т.к. основная логика уже чистая.
-- **D-06 (TEST-03):** Unit-тесты `hooks/useNotifications.ts` (`scheduleNotification`, `cancelNotification`, `rescheduleNextNotification`, `getEffectiveReminderDate`) с моком `expo-notifications` через `jest.mock("expo-notifications")` — фейковые `scheduleNotificationAsync`/`cancelScheduledNotificationAsync`, проверка `getEffectiveReminderDate` (прошлое → now+60с) и отсутствия двойного сдвига в `rescheduleNextNotification`.
-- **D-07 (TEST-04):** Интеграционные тесты `storage/todoStorage.ts` (`saveTodos`/`loadTodos`/`addTodo`/`removeTodo`/`updateTodo`) с **официальным in-memory jest-моком** `@react-native-async-storage/async-storage` (`.../jest/async-storage-mock`). Edge-cases из TESTING.md: пустой storage, битый JSON (проброс ошибки — контракт BUGF-02), round-trip сериализации.
+- **D-06 (TEST-03, обновлено после Phase 03.1):** Unit-тесты `hooks/useNotifications.ts` (`scheduleNotification`, `cancelNotification`, `rescheduleNextNotification`) с `jest.mock("expo-notifications")`. Прошедшее и равное текущему время не планируется и не переносится на +60 секунд; проверка даты повторяется после ожидания разрешений; невалидная дата и отказ в разрешении дают ошибки. `rescheduleNextNotification` не сдвигает repeatFrequency повторно. `getEffectiveReminderDate` и `adjustedDate` удалены в 03.1 (D-04).
+- **D-07 (TEST-04, обновлено после Phase 03.1):** Интеграционные тесты `storage/todoStorage.ts` (`saveTodos`/`loadTodos`/`addTodo`/`removeTodo`/`updateTodo`/`getTodo`/`patchTodo`) с **официальным in-memory jest-моком** `@react-native-async-storage/async-storage` (`.../jest/async-storage-mock`). Edge-cases: пустой storage, битый JSON/ошибка записи, round-trip, частичное обновление актуальной записи, отсутствующий id и отказ `canPatch`.
 
 ### Мокирование
 - **D-08:** Нативные модули мокаются **официальными / in-memory** средствами, а не кастомными: AsyncStorage — официальный jest-мок; `expo-notifications` — `jest.mock` с фейковыми функциями. Кастомные `__mocks__` — только если официального мока нет.
@@ -49,9 +49,11 @@ Phase 4 покрывает код автоматическими тестами 
 ### Тестируемые модули (после Phase 3)
 - `utils/todoFilters.ts` — чистые предикаты/фильтр (TEST-01).
 - `utils/time.ts` — `parseTime`/`formatTime` (TEST-01).
+- `utils/time.ts` — `parseDateKey`/`toDateKey` (BUGF-06, TEST-01).
 - `utils/recurrence.ts` — `nextRecurrenceDate`/`nextReminderIso` (TEST-02); связано с багом двойного сдвига.
 - `hooks/useNotifications.ts` — планирование/отмена/reschedule (TEST-03).
 - `storage/todoStorage.ts` — AsyncStorage CRUD (TEST-04).
+- `.planning/phases/03.1-fix-new-known-bugs/03.1-CONTEXT.md` — решения D-04 и BUGF-06/08, заменяющие устаревшие контракты раннего исследования Phase 4.
 - `types/todo.ts` — `TodoItem`, `Size` (типы для фикстур).
 - `.planning/debug/recurring-notification-stops-after-complete.md` — контракт «единственный сдвиг repeatFrequency», обязательный регрессионный кейс.
 
@@ -74,7 +76,7 @@ Phase 4 покрывает код автоматическими тестами 
 - Именование утилит/хранилища — `camelCase.ts`; тест-файлы следуют тому же имени модуля.
 
 ### Integration Points
-- `storage/todoStorage.ts` → AsyncStorage (мок in-memory для TEST-04).
+- `storage/todoStorage.ts` → AsyncStorage (мок in-memory для TEST-04); `getTodo`/`patchTodo` работают с текущей записью.
 - `hooks/useNotifications.ts` → `expo-notifications` + `expo-device` + `Platform` (моки для TEST-03).
 - `utils/recurrence.ts` ↔ `hooks/useNotifications.ts` (`rescheduleNextNotification`) — совместно определяют корректность единственного сдвига `repeatFrequency`; тесты должны закрепить это на обеих сторонах.
 
