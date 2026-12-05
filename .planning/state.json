@@ -4,9 +4,9 @@
   "milestone": "v1.0",
   "phases": [],
   "next": {
-    "command": "$gsd-verify-work 03.1",
-    "label": "Complete native UAT for phase 03.1",
-    "reason": "human_needed"
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 5 of 5 · executing"
   },
-  "updated_at": "2026-11-21T07:40:25Z"
+  "updated_at": "2026-12-05T05:34:25.746Z"
 }

@@ -2,26 +2,27 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 status: in_progress
-stopped_at: Phase 03.1 UAT finished with one unresolved notification delay
-last_updated: "2026-12-05T05:29:37Z"
-state_head: 86e29c4d06e9f8251fce98b0c7ca4f5924c93479
+stopped_at: Phase 03.1 complete, ready to execute Phase 04
+last_updated: "2026-12-05T05:34:25.687Z"
+state_head: 13fda3a48556da4da41af5ca7e7ae94161c75b30
 progress:
   total_phases: 5
   completed_phases: 3
   total_plans: 19
   completed_plans: 16
 milestone_name: milestone
-current_phase_name: Fix new known bugs
+current_phase: 04
+current_phase_name: 4 Testing
 ---
 
 # STATE
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-07-16)
+See: `.planning/PROJECT.md` (updated 2026-12-05)
 
 **Core value:** Надёжное выполнение задач с своевременными уведомлениями
-**Current focus:** Phase 03.1 — выполнены 4/4 плана, UAT: 4 passed, 1 issue (контрольное уведомление пришло на 4 минуты позже).
+**Current focus:** Phase 04 (Testing) — перед исполнением обновить планы 04-02 и 04-03 с учётом изменений фазы 03.1. Фаза 03.1 завершена: 4/4 плана, UAT 5/5, verification passed.
 
 ## Progress
 
@@ -30,25 +31,25 @@ See: `.planning/PROJECT.md` (updated 2026-07-16)
 | 1     | Awaiting verification | 3/3   | Executed |
 | 2     | ✓ Complete | 4/4   | 100%     |
 | 3     | ✓ Complete | 3/3   | 100%     |
-| 03.1  | UAT issue under diagnosis | 4/4   | 4 passed, 1 issue |
-| 4     | Planned (после UAT и корректировки планов) | 0/3   | Planned  |
+| 03.1  | ✓ Complete | 4/4   | UAT 5/5, verification passed |
+| 4     | Planned (нужна корректировка планов) | 0/3   | Planned  |
 
 ## Next Actions
 
-1. Диагностировать G-03.1-1: на Redmi Note 12S / Android 14 выбран режим «Экономия энергии»; сменить для приложения на «Без ограничений» и повторить уведомление с выключенным экраном. См. `.planning/debug/notification-delay-03.1.md`. До разрешения замечания фазу не отмечать завершённой.
-2. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
-3. Перед Phase 4 перепланировать 04-02 и 04-03: изменена работа с датами, удалены `getEffectiveReminderDate` и `adjustedDate`, добавлены `getTodo`/`patchTodo`. Старый тест переноса на +60 секунд больше не соответствует D-04.
-4. После приёмки и корректировки планов выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`.
+1. Перепланировать 04-02 и 04-03: изменена работа с датами, удалены `getEffectiveReminderDate` и `adjustedDate`, добавлены `getTodo`/`patchTodo`. Старый тест переноса на +60 секунд больше не соответствует D-04.
+2. После корректировки планов выполнить Phase 4 (Testing) — `$gsd-execute-phase 4`.
+3. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition и ограничения описаны в `03.1-REVIEW-DISPOSITION.md`.
+4. Вернуться к открытой цели NOTF-01 и старой приёмке фазы 1; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
 
 ---
 
-*Обновлено: 2026-12-05 после контрольного замера при включённом экране (4 passed, 1 issue).*
+*Обновлено: 2026-12-05 после нативной приёмки 03.1 (5 passed, 0 issues).*
 
 ## Session
 
-**Last session:** 2026-10-24T07:20:58.276Z
-**Stopped at:** Phase 03.1 UAT finished with one unresolved notification delay
-**Resume file:** .planning/debug/notification-delay-03.1.md
+**Last session:** 2026-12-05
+**Stopped at:** Phase 03.1 complete, ready to execute Phase 04
+**Resume file:** .planning/ROADMAP.md
 
 ## Performance Metrics
 
