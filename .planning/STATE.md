@@ -2,8 +2,8 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 status: in_progress
-stopped_at: Phase 4 complete; Phase 1 acceptance and security follow-up remain
-last_updated: "2026-12-05T07:39:38.560Z"
+stopped_at: Phase 1 UAT refreshed; native tests 2 and 3 pending
+last_updated: "2026-12-19T09:50:37Z"
 state_head: 28ff95e01670816887b92ef858f93a8877b21a45
 progress:
   total_phases: 5
@@ -22,13 +22,13 @@ current_phase_name: 1 Fix notifications
 See: `.planning/PROJECT.md` (updated 2026-12-05)
 
 **Core value:** Надёжное выполнение задач с своевременными уведомлениями
-**Current focus:** Phase 1 — завершить приёмку уведомлений, особенно NOTF-01. Phase 4 выполнена: 3/3 плана, 33/33 автоматических теста, TypeScript проходит.
+**Current focus:** Phase 1 — пройти актуальные нативные сценарии NOTF-02/03 и разобраться с задержкой NOTF-01. Старый отчёт с переносом на +60 секунд заменён после Phase 03.1. NOTF-04 подтверждено UAT 03.1.
 
 ## Progress
 
 | Phase | Status | Plans | Progress |
 |-------|--------|-------|----------|
-| 1     | Awaiting verification | 3/3   | Executed |
+| 1     | UAT in progress | 5/5   | 1 passed, 1 issue, 2 pending |
 | 2     | ✓ Complete | 4/4   | 100%     |
 | 3     | ✓ Complete | 3/3   | 100%     |
 | 03.1  | ✓ Complete | 4/4   | UAT 5/5, verification passed |
@@ -36,19 +36,20 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 
 ## Next Actions
 
-1. Завершить открытую приёмку фазы 1 и цель NOTF-01; контрольный замер для 03.1 описан в `.planning/debug/notification-delay-03.1.md`.
-2. Проверить npm-уязвимости перед релизом: 55 в полном дереве, 39 при `--omit=dev`; см. `04-SECURITY.md`.
-3. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition в `03.1-REVIEW-DISPOSITION.md`.
+1. Выполнить текущие нативные тесты 2 и 3 из `01-UAT.md`: повторяющаяся задача после завершения и перенос уведомления при редактировании.
+2. Разобрать NOTF-01: на Redmi Note 12 S / Android 14 был замер задержки 4 минуты при экономии энергии и своевременной доставки после снятия ограничения; подробности в `.planning/debug/notification-delay-03.1.md`.
+3. Проверить npm-уязвимости перед релизом: 55 в полном дереве, 39 при `--omit=dev`; см. `04-SECURITY.md`.
+4. Исправить прежний CR-05 (потеря черновика при отказе хранилища) отдельной задачей; disposition в `03.1-REVIEW-DISPOSITION.md`.
 
 ---
 
-*Обновлено: 2026-12-05 после выполнения фазы 4 (33/33 tests).*
+*Обновлено: 2026-12-19 после актуализации приёмки фазы 1.*
 
 ## Session
 
-**Last session:** 2026-12-05
-**Stopped at:** Phase 4 complete; Phase 1 acceptance and security follow-up remain
-**Resume file:** .planning/ROADMAP.md
+**Last session:** 2026-12-19
+**Stopped at:** Phase 1 UAT refreshed; native tests 2 and 3 pending
+**Resume file:** .planning/phases/01-1-fix-notifications/01-UAT.md
 
 ## Performance Metrics
 

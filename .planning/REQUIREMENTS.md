@@ -10,7 +10,7 @@
 - [ ] **NOTF-01**: Уведомление доставляется в течение 60 секунд после запланированного времени
 - [ ] **NOTF-02**: При создании повторяющейся задачи reminder и notificationId корректно обновляются
 - [ ] **NOTF-03**: При редактировании повторяющейся задачи старое уведомление отменяется и создаётся новое с актуальным временем
-- [ ] **NOTF-04**: Ошибки планирования уведомлений видны пользователю и не теряются молча
+- [x] **NOTF-04**: Ошибки планирования уведомлений видны пользователю и не теряются молча
 
 ### Bugfixes
 
@@ -65,7 +65,7 @@
 | NOTF-01 | Phase 1 | Pending |
 | NOTF-02 | Phase 1 | Pending |
 | NOTF-03 | Phase 1 | Pending |
-| NOTF-04 | Phase 1 | Pending |
+| NOTF-04 | Phase 1 | Complete (03.1 UAT test 4) |
 | BUGF-01 | Phase 2 | Complete |
 | BUGF-02 | Phase 2 | Complete |
 | BUGF-03 | Phase 2 | Complete |
@@ -92,4 +92,4 @@
 
 ---
 *Requirements defined: 2026-07-16*
-*Last updated: 2026-12-05: Phase 4 tests complete (33/33); Phase 1 notification acceptance remains open.*
+*Last updated: 2026-12-19: Phase 1 verification refreshed; NOTF-04 confirmed in Phase 03.1 UAT, NOTF-01…03 remain open.*

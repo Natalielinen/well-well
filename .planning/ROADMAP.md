@@ -4,7 +4,7 @@
 
 | Phase | Name | Plans | Requirements | Status |
 |-------|------|-------|--------------|--------|
-| 1 | Fix notifications | 3 | NOTF-01, NOTF-02, NOTF-03, NOTF-04 | In Progress|
+| 1 | Fix notifications | 5/5 | NOTF-01, NOTF-02, NOTF-03, NOTF-04 | UAT in progress |
 | 2 | Fix known bugs | 2 | BUGF-01, BUGF-02, BUGF-03, BUGF-04 | Complete    |
 | 3 | Refactoring | 3 | REF-01, REF-02, REF-03 | Complete    |
 | 03.1 | Fix new known bugs (INSERTED) | 4/4 | BUGF-05, BUGF-06, BUGF-07, BUGF-08, BUGF-09, BUGF-10 | Complete    |
